@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Communication Lab — Dashboard v2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* ---- Identidade visual compartilhada (sincroniza com Comunicação Estratégica) ---- */
+  --blue-900:#13314f;
+  --blue-700:#1b3a5b;
+  --blue-500:#2d6cb5;
+  --blue-100:#e8f0f9;
+  --blue-050:#f3f7fc;
+
+  --green-600:#3f8d6e;
+  --green-500:#4c9a7a;
+  --green-300:#8fcbb1;
+  --green-100:#e7f4ee;
+
+  --orange-500:#e08a3c;
+  --orange-100:#fbeede;
+
+  --ink-900:#1a2230;
+  --ink-700:#384354;
+  --ink-500:#5b6779;
+  --ink-400:#8a94a4;
+  --line:#e6e9ee;
+  --line-soft:#eef1f5;
+  --surface:#ffffff;
+  --canvas:#f7f9fb;
+  --canvas-2:#fbfcfe;
+
+  --radius:14px;
+  --radius-sm:10px;
+  --radius-lg:20px;
+  --shadow-sm:0 1px 2px rgba(19,49,79,.04),0 1px 3px rgba(19,49,79,.06);
+  --shadow-md:0 4px 16px rgba(19,49,79,.07);
+  --shadow-lg:0 12px 40px rgba(19,49,79,.12);
+
+  --font-body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --font-display:"Newsreader",Georgia,"Times New Roman",serif;
+
+  --maxw:1180px;
+  --rail-w:268px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--ink-900);
+  background:var(--canvas);
+  line-height:1.6;
+  font-size:15px;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--blue-100)}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit}
+a{color:var(--blue-500);text-decoration:none}
+.hidden{display:none !important}
+
+/* ---------------- Scrollbars ---------------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#d4dae2;border-radius:10px;border:2px solid var(--canvas)}
+::-webkit-scrollbar-thumb:hover{background:#c0c8d2}
+
+/* =================================================================
+   TOOLBAR (barra fixa)
+   ================================================================= */
+.toolbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);
+  height:60px;
+  display:flex;align-items:center;gap:18px;
+  padding:0 24px;
+}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--blue-700),var(--blue-500));
+  display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;
+  box-shadow:var(--shadow-sm);
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-title{font-weight:600;font-size:14px;letter-spacing:-.01em;white-space:nowrap}
+.brand-sub{font-size:11px;color:var(--ink-400);letter-spacing:.02em;white-space:nowrap}
+.toolbar-spacer{flex:1}
+.tool-actions{display:flex;align-items:center;gap:8px}
+.tbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border-radius:10px;font-size:13px;font-weight:500;
+  color:var(--ink-700);background:transparent;border:1px solid transparent;
+  transition:.15s background,.15s border-color,.15s color;
+}
+.tbtn:hover{background:var(--blue-050);color:var(--blue-700)}
+.tbtn .ic{font-size:15px;line-height:1}
+.tbtn.primary{background:var(--blue-700);color:#fff}
+.tbtn.primary:hover{background:var(--blue-900)}
+.tbtn.danger:hover{background:var(--orange-100);color:var(--orange-500)}
+.platform-switch{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;
+  border:1px solid var(--line);font-size:12px;color:var(--ink-500);background:var(--surface);
+}
+.platform-switch b{color:var(--blue-700);font-weight:600}
+
+/* =================================================================
+   LAYOUT
+   ================================================================= */
+.layout{display:flex;max-width:var(--maxw);margin:0 auto;gap:0;align-items:flex-start}
+.rail{
+  width:var(--rail-w);flex-shrink:0;position:sticky;top:60px;
+  height:calc(100vh - 60px);overflow-y:auto;
+  padding:22px 14px 40px;
+}
+.main{flex:1;min-width:0;padding:26px 30px 90px}
+
+/* ---------- Rail sections ---------- */
+.rail-label{
+  font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--ink-400);padding:0 12px;margin:20px 0 8px;
+}
+.rail-label:first-child{margin-top:0}
+.nav-item{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:9px 12px;border-radius:10px;font-size:13.5px;color:var(--ink-700);
+  font-weight:500;transition:.13s;position:relative;
+}
+.nav-item:hover{background:var(--blue-050)}
+.nav-item.active{background:var(--blue-100);color:var(--blue-700);font-weight:600}
+.nav-item .nic{width:18px;text-align:center;font-size:15px;opacity:.85}
+.nav-item .cnt{margin-left:auto;font-size:11px;color:var(--ink-400);font-weight:500}
+
+/* ---------- Track rail (signature) ---------- */
+.track-rail{margin-top:4px;padding:0 6px}
+.track-node{position:relative;padding:4px 8px 4px 34px;cursor:pointer;border-radius:10px}
+.track-node:hover{background:var(--blue-050)}
+.track-node::before{ /* spine */
+  content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:var(--line);
+}
+.track-node:first-child::before{top:50%}
+.track-node:last-child::before{bottom:50%}
+.track-dot{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line);
+  z-index:1;transition:.2s;
+}
+.track-node.done .track-dot{background:var(--green-500);border-color:var(--green-500)}
+.track-node.current .track-dot{border-color:var(--blue-500);box-shadow:0 0 0 4px var(--blue-100)}
+.track-node.locked{opacity:.5}
+.track-node.locked .track-dot{background:var(--canvas)}
+.track-meta{display:flex;flex-direction:column;line-height:1.25;padding:5px 0}
+.track-meta .tn{font-size:13px;font-weight:600;color:var(--ink-900)}
+.track-node.locked .track-meta .tn{font-weight:500;color:var(--ink-500)}
+.track-meta .ts{font-size:11px;color:var(--ink-400)}
+.track-prog{height:3px;border-radius:3px;background:var(--line-soft);margin-top:5px;overflow:hidden}
+.track-prog>i{display:block;height:100%;background:var(--green-500);border-radius:3px;transition:width .4s}
+
+/* =================================================================
+   SESSION PANEL (painel discreto)
+   ================================================================= */
+.session-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:18px;box-shadow:var(--shadow-sm);
+}
+.sp-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;padding:3px 0}
+.sp-row .k{color:var(--ink-400)}
+.sp-row .v{color:var(--ink-700);font-weight:500;text-align:right}
+.sp-divider{height:1px;background:var(--line-soft);margin:9px 0}
+.save-status{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:500}
+.save-dot{width:7px;height:7px;border-radius:50%;background:var(--green-500)}
+.save-dot.saving{background:var(--orange-500);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* =================================================================
+   HEADER / HERO of main
+   ================================================================= */
+.page-head{margin-bottom:22px}
+.eyebrow{
+  font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--blue-500);margin-bottom:7px;display:flex;align-items:center;gap:9px;
+}
+.eyebrow .dash{width:22px;height:1.5px;background:var(--blue-500);opacity:.5}
+.page-title{font-family:var(--font-display);font-size:31px;line-height:1.15;font-weight:500;letter-spacing:-.01em;color:var(--ink-900)}
+.page-sub{color:var(--ink-500);margin-top:8px;max-width:62ch;font-size:14.5px}
+
+/* ---------- Cards ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+.card-pad{padding:22px}
+.grid{display:grid;gap:16px}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+
+/* ---------- Stat tiles ---------- */
+.stat{padding:18px}
+.stat .lbl{font-size:11.5px;color:var(--ink-400);font-weight:500;letter-spacing:.02em}
+.stat .num{font-family:var(--font-display);font-size:30px;font-weight:500;margin-top:4px;color:var(--ink-900)}
+.stat .num small{font-size:14px;color:var(--ink-400);font-weight:400;font-family:var(--font-body)}
+.stat .sub{font-size:12px;color:var(--green-600);margin-top:3px;font-weight:500}
+
+/* ---------- Progress bar ---------- */
+.bar{height:8px;border-radius:8px;background:var(--line-soft);overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--green-500),var(--green-300));border-radius:8px;transition:width .5s}
+.bar.blue>i{background:linear-gradient(90deg,var(--blue-500),#6aa3dd)}
+
+/* ---------- Competency radar-ish list ---------- */
+.comp-row{display:flex;align-items:center;gap:12px;padding:7px 0}
+.comp-row .cn{font-size:13px;width:120px;color:var(--ink-700);flex-shrink:0}
+.comp-row .cb{flex:1}
+.comp-row .cv{font-size:12px;color:var(--ink-400);width:36px;text-align:right;font-variant-numeric:tabular-nums}
+
+/* =================================================================
+   MODE TABS
+   ================================================================= */
+.mode-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.mode-tab{
+  padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:500;
+  color:var(--ink-500);border:1px solid var(--line);background:var(--surface);
+  display:inline-flex;align-items:center;gap:6px;transition:.13s;
+}
+.mode-tab:hover{border-color:var(--blue-300,#bcd4ee);color:var(--blue-700)}
+.mode-tab.active{background:var(--blue-700);color:#fff;border-color:var(--blue-700)}
+
+/* =================================================================
+   LESSON
+   ================================================================= */
+.lesson-wrap{display:grid;grid-template-columns:1fr;gap:0}
+.lesson-section{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  margin-bottom:14px;box-shadow:var(--shadow-sm);overflow:hidden;
+}
+.ls-head{
+  display:flex;align-items:center;gap:11px;padding:15px 20px;cursor:pointer;
+  user-select:none;transition:.13s background;
+}
+.ls-head:hover{background:var(--canvas-2)}
+.ls-ico{
+  width:30px;height:30px;border-radius:8px;background:var(--blue-050);color:var(--blue-500);
+  display:grid;place-items:center;font-size:15px;flex-shrink:0;
+}
+.ls-title{font-weight:600;font-size:14.5px;flex:1}
+.ls-chev{color:var(--ink-400);transition:.2s transform;font-size:13px}
+.lesson-section.open .ls-chev{transform:rotate(90deg)}
+.ls-body{padding:0 20px;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease}
+.lesson-section.open .ls-body{padding:0 20px 20px;max-height:4000px}
+.ls-body p{color:var(--ink-700);margin-bottom:11px;font-size:14.5px}
+.ls-body h4{font-size:13px;font-weight:600;color:var(--ink-900);margin:14px 0 7px}
+.ls-body ul{margin:0 0 11px 2px;list-style:none}
+.ls-body li{padding-left:20px;position:relative;margin-bottom:7px;color:var(--ink-700);font-size:14px}
+.ls-body li::before{content:"";position:absolute;left:4px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--green-300)}
+
+/* example block */
+.example{
+  background:var(--blue-050);border-left:3px solid var(--blue-500);border-radius:0 8px 8px 0;
+  padding:12px 15px;margin:10px 0;font-size:14px;
+}
+.example .en{color:var(--ink-900);font-weight:500}
+.example .pt{color:var(--ink-500);font-size:13px;margin-top:3px}
+.example .note{color:var(--blue-700);font-size:12.5px;margin-top:6px;font-style:italic}
+
+/* register comparison */
+.register{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.reg-col{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.reg-col .tag{font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.reg-col.formal .tag{color:var(--blue-500)}
+.reg-col.informal .tag{color:var(--green-600)}
+.reg-col p{font-size:13.5px;margin:0}
+
+/* mistakes */
+.mistake{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.mistake:last-child{border-bottom:none}
+.mistake .x{color:#c0563b;font-weight:600;flex-shrink:0}
+.mistake .ok{color:var(--green-600);font-weight:600;flex-shrink:0}
+.mistake .txt{font-size:13.5px}
+.mistake .txt b{color:var(--ink-900)}
+
+/* vocab cards */
+.vocab-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.vcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--canvas-2);transition:.15s}
+.vcard:hover{box-shadow:var(--shadow-sm);transform:translateY(-1px)}
+.vcard .w{font-weight:600;font-size:14px;color:var(--blue-700)}
+.vcard .ipa{font-size:11.5px;color:var(--ink-400);margin-bottom:4px}
+.vcard .d{font-size:12.5px;color:var(--ink-700)}
+.vcard .ex{font-size:12px;color:var(--ink-500);font-style:italic;margin-top:4px}
+
+/* exercises */
+.exercise{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;background:var(--surface)}
+.ex-q{font-size:14.5px;font-weight:500;margin-bottom:11px}
+.ex-q .num{color:var(--blue-500);font-weight:600;margin-right:7px}
+.ex-options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--line);border-radius:9px;font-size:14px;transition:.13s;cursor:pointer}
+.opt:hover{border-color:var(--blue-300,#bcd4ee);background:var(--blue-050)}
+.opt.selected{border-color:var(--blue-500);background:var(--blue-050)}
+.opt.correct{border-color:var(--green-500);background:var(--green-100)}
+.opt.wrong{border-color:#e0a3a3;background:#fdeeee}
+.opt .mk{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;font-size:11px}
+.opt.selected .mk{border-color:var(--blue-500);background:var(--blue-500);color:#fff}
+.ex-open textarea{
+  width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:11px 13px;
+  font-size:14px;resize:vertical;color:var(--ink-900);transition:.13s;
+}
+.ex-open textarea:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.ex-foot{display:flex;align-items:center;gap:10px;margin-top:11px}
+.ex-tag{font-size:11px;padding:3px 9px;border-radius:999px;background:var(--canvas);color:var(--ink-400);font-weight:500}
+.ex-tag.adv{background:var(--orange-100);color:var(--orange-500)}
+
+/* checklist */
+.check-item{display:flex;align-items:center;gap:11px;padding:10px 0;border-bottom:1px solid var(--line-soft);cursor:pointer}
+.check-item:last-child{border-bottom:none}
+.check-box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line);flex-shrink:0;display:grid;place-items:center;transition:.13s;font-size:12px;color:#fff}
+.check-item.done .check-box{background:var(--green-500);border-color:var(--green-500)}
+.check-item .ct{font-size:14px;color:var(--ink-700);transition:.13s}
+.check-item.done .ct{color:var(--ink-400);text-decoration:line-through}
+
+/* lesson footer / completion */
+.lesson-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 22px;margin-top:8px;box-shadow:var(--shadow-sm);
+}
+.completion-meter{flex:1}
+.completion-meter .lbl{font-size:12px;color:var(--ink-400);margin-bottom:6px;display:flex;justify-content:space-between}
+
+/* =================================================================
+   LIBRARY
+   ================================================================= */
+.lib-search{
+  width:100%;padding:11px 15px 11px 38px;border:1px solid var(--line);border-radius:11px;
+  font-size:14px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a94a4' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='5.5'/%3E%3Cpath d='M11 11l4 4'/%3E%3C/svg%3E") no-repeat 13px center;
+}
+.lib-search:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.lib-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px;margin-top:18px}
+.lib-cat{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);transition:.15s;cursor:pointer;box-shadow:var(--shadow-sm)}
+.lib-cat:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.lib-cat .ci{font-size:20px;margin-bottom:9px}
+.lib-cat .cn{font-weight:600;font-size:14px}
+.lib-cat .cc{font-size:12px;color:var(--ink-400);margin-top:2px}
+.lib-cat .cbar{height:4px;border-radius:4px;background:var(--line-soft);margin-top:11px;overflow:hidden}
+.lib-cat .cbar>i{display:block;height:100%;background:var(--green-500);border-radius:4px}
+
+/* =================================================================
+   FLASHCARDS
+   ================================================================= */
+.flash-stage{display:grid;place-items:center;padding:30px 0}
+.flashcard{
+  width:min(440px,100%);height:250px;perspective:1200px;cursor:pointer;
+}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flashcard.flipped .fc-inner{transform:rotateY(180deg)}
+.fc-face{
+  position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;
+  display:grid;place-items:center;text-align:center;padding:30px;
+  border:1px solid var(--line);box-shadow:var(--shadow-md);
+}
+.fc-front{background:linear-gradient(160deg,#fff,var(--blue-050))}
+.fc-back{background:linear-gradient(160deg,var(--blue-700),var(--blue-500));color:#fff;transform:rotateY(180deg)}
+.fc-front .w{font-family:var(--font-display);font-size:30px;color:var(--blue-700)}
+.fc-front .ipa{color:var(--ink-400);margin-top:6px}
+.fc-back .d{font-size:18px;font-weight:500}
+.fc-back .ex{font-size:14px;opacity:.85;margin-top:12px;font-style:italic}
+.fc-hint{font-size:11.5px;color:var(--ink-400);margin-top:16px}
+.flash-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.fc-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;font-size:16px;color:var(--ink-700);transition:.13s}
+.fc-nav:hover{background:var(--blue-050);border-color:var(--blue-300,#bcd4ee)}
+.fc-count{font-size:13px;color:var(--ink-400);min-width:60px;text-align:center}
+.fc-grade{display:flex;gap:8px;justify-content:center;margin-top:18px}
+.gbtn{padding:8px 16px;border-radius:9px;font-size:13px;font-weight:500;border:1px solid var(--line)}
+.gbtn.again{color:#c0563b}.gbtn.again:hover{background:#fdeeee}
+.gbtn.hard{color:var(--orange-500)}.gbtn.hard:hover{background:var(--orange-100)}
+.gbtn.good{color:var(--green-600)}.gbtn.good:hover{background:var(--green-100)}
+.gbtn.easy{color:var(--blue-500)}.gbtn.easy:hover{background:var(--blue-050)}
+
+/* =================================================================
+   IMMERSION
+   ================================================================= */
+.imm-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.imm-card{border:1px solid var(--line);border-radius:14px;padding:18px;cursor:pointer;transition:.15s;background:var(--surface);position:relative}
+.imm-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.imm-card.active{border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.imm-card .lv{font-family:var(--font-display);font-size:34px;color:var(--blue-100);font-weight:600;line-height:1}
+.imm-card.active .lv{color:var(--blue-500)}
+.imm-card .ln{font-weight:600;font-size:14px;margin:8px 0 5px}
+.imm-card .ld{font-size:12.5px;color:var(--ink-500)}
+.imm-card .badge{position:absolute;top:14px;right:14px;font-size:10px;background:var(--green-100);color:var(--green-600);padding:3px 8px;border-radius:999px;font-weight:600}
+
+/* =================================================================
+   SIMULATION
+   ================================================================= */
+.sim-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px;margin-top:18px}
+.sim-card{border:1px solid var(--line);border-radius:13px;padding:18px;background:var(--surface);transition:.15s;cursor:pointer;box-shadow:var(--shadow-sm)}
+.sim-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.sim-card .si{font-size:22px;margin-bottom:10px}
+.sim-card .sn{font-weight:600;font-size:14.5px}
+.sim-card .sd{font-size:12.5px;color:var(--ink-500);margin-top:4px}
+.sim-card .go{font-size:12px;color:var(--blue-500);margin-top:11px;font-weight:600;display:flex;align-items:center;gap:5px}
+.eval-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+
+/* =================================================================
+   MODALS / OVERLAYS
+   ================================================================= */
+.overlay{
+  position:fixed;inset:0;background:rgba(19,49,79,.42);backdrop-filter:blur(4px);
+  z-index:200;display:grid;place-items:center;padding:24px;
+  opacity:0;pointer-events:none;transition:.2s;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{
+  background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);
+  width:min(520px,100%);max-height:88vh;overflow:auto;transform:translateY(12px);transition:.25s;
+}
+.overlay.show .modal{transform:translateY(0)}
+.modal-pad{padding:30px}
+.modal h3{font-family:var(--font-display);font-size:24px;font-weight:500;margin-bottom:6px}
+.modal p.lead{color:var(--ink-500);font-size:14px;margin-bottom:20px}
+.modal-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:24px}
+.btn{padding:10px 18px;border-radius:10px;font-size:14px;font-weight:500;transition:.13s}
+.btn.ghost{color:var(--ink-700);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--canvas)}
+.btn.solid{background:var(--blue-700);color:#fff}
+.btn.solid:hover{background:var(--blue-900)}
+.btn.warn{background:var(--orange-500);color:#fff}
+
+/* dropzone */
+.dropzone{
+  border:2px dashed var(--line);border-radius:14px;padding:34px 20px;text-align:center;
+  transition:.15s;cursor:pointer;
+}
+.dropzone:hover,.dropzone.drag{border-color:var(--blue-500);background:var(--blue-050)}
+.dropzone .di{font-size:34px;margin-bottom:10px;opacity:.7}
+.dropzone .dt{font-weight:600;font-size:15px}
+.dropzone .ds{font-size:13px;color:var(--ink-400);margin-top:4px}
+
+/* =================================================================
+   ONBOARDING / WELCOME-BACK SCREENS
+   ================================================================= */
+.screen{
+  position:fixed;inset:0;z-index:150;background:var(--canvas);
+  display:grid;place-items:center;padding:30px;overflow:auto;
+}
+.screen-inner{width:min(560px,100%)}
+.welcome-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.wc-head{background:linear-gradient(135deg,var(--blue-700),var(--blue-500));padding:32px 34px;color:#fff}
+.wc-head .hi{font-size:13px;opacity:.85;letter-spacing:.04em}
+.wc-head h2{font-family:var(--font-display);font-size:30px;font-weight:500;margin-top:4px}
+.wc-head p{font-size:14px;opacity:.9;margin-top:6px}
+.wc-body{padding:28px 34px}
+.resume-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px}
+.resume-tile{background:var(--canvas-2);border:1px solid var(--line-soft);border-radius:12px;padding:14px 16px}
+.resume-tile .k{font-size:11px;color:var(--ink-400);font-weight:500}
+.resume-tile .v{font-size:15px;font-weight:600;color:var(--ink-900);margin-top:3px}
+.wc-body .bar{margin:6px 0 20px}
+.wc-actions{display:flex;flex-direction:column;gap:10px}
+.wc-btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px;border-radius:11px;font-size:15px;font-weight:600;transition:.13s}
+.wc-btn.primary{background:var(--blue-700);color:#fff}
+.wc-btn.primary:hover{background:var(--blue-900)}
+.wc-btn.ghost{color:var(--ink-700);border:1px solid var(--line)}
+.wc-btn.ghost:hover{background:var(--canvas)}
+
+/* onboarding intro */
+.intro-logo{width:56px;height:56px;border-radius:15px;background:linear-gradient(135deg,var(--blue-700),var(--blue-500));display:grid;place-items:center;color:#fff;font-weight:700;font-size:22px;margin:0 auto 18px;box-shadow:var(--shadow-md)}
+.intro-title{font-family:var(--font-display);font-size:30px;font-weight:500;text-align:center}
+.intro-sub{text-align:center;color:var(--ink-500);font-size:14.5px;margin:8px 0 26px;max-width:42ch;margin-left:auto;margin-right:auto}
+
+/* =================================================================
+   TOAST
+   ================================================================= */
+.toast-zone{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:300;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{
+  background:var(--ink-900);color:#fff;padding:11px 18px;border-radius:11px;font-size:13.5px;
+  box-shadow:var(--shadow-lg);display:flex;align-items:center;gap:9px;
+  animation:toastIn .25s ease;max-width:90vw;
+}
+.toast.good{background:var(--green-600)}
+.toast.warn{background:var(--orange-500)}
+@keyframes toastIn{from{opacity:0;transform:translateY(10px)}}
+
+/* mind map */
+.mindmap{position:relative;min-height:340px;display:grid;place-items:center;padding:20px}
+.mm-center{background:var(--blue-700);color:#fff;padding:14px 22px;border-radius:14px;font-weight:600;font-size:15px;box-shadow:var(--shadow-md);z-index:2}
+.mm-branch{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.mm-node{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:10px 15px;font-size:13px;box-shadow:var(--shadow-sm);transition:.15s}
+.mm-node:hover{border-color:var(--blue-300,#bcd4ee);transform:translateY(-2px)}
+.mm-node b{color:var(--blue-700);display:block;font-size:13.5px}
+.mm-node span{font-size:11.5px;color:var(--ink-400)}
+
+/* empty states */
+.empty{text-align:center;padding:50px 20px;color:var(--ink-400)}
+.empty .ei{font-size:40px;opacity:.4;margin-bottom:12px}
+.empty .et{font-size:15px;font-weight:600;color:var(--ink-700)}
+.empty .es{font-size:13px;margin-top:5px}
+
+/* responsive */
+@media(max-width:920px){
+  .rail{display:none}
+  .main{padding:20px 18px 80px}
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:1fr}
+  .imm-levels{grid-template-columns:repeat(2,1fr)}
+  .register{grid-template-columns:1fr}
+  .resume-grid{grid-template-columns:1fr}
+  .brand-sub{display:none}
+  .tbtn span.lbl{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ONBOARDING (primeiro acesso) ============ -->
+<div id="screenOnboard" class="screen hidden">
+  <div class="screen-inner">
+    <div class="intro-logo">EC</div>
+    <h1 class="intro-title">English Communication Lab</h1>
+    <p class="intro-sub">Seu ambiente principal de estudo de inglês. Para começar, importe seu <b>dossie.json</b> — ou inicie com a trilha padrão.</p>
+    <div class="welcome-card">
+      <div class="wc-body">
+        <div id="dropzoneOnboard" class="dropzone">
+          <div class="di">📂</div>
+          <div class="dt">Importar dossie.json</div>
+          <div class="ds">Arraste o arquivo aqui ou clique para selecionar</div>
+        </div>
+        <div class="wc-actions" style="margin-top:18px">
+          <button class="wc-btn ghost" id="startFresh">✨ Começar com a trilha padrão</button>
+        </div>
+        <p style="font-size:12px;color:var(--ink-400);text-align:center;margin-top:16px;line-height:1.5">
+          Após o primeiro acesso, sua memória local é criada automaticamente.<br>Você não precisará importar o arquivo novamente toda vez.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ WELCOME BACK (continuação automática) ============ -->
+<div id="screenWelcome" class="screen hidden">
+  <div class="screen-inner">
+    <div class="welcome-card">
+      <div class="wc-head">
+        <div class="hi">Última sessão encontrada</div>
+        <h2 id="welcomeName">Bem-vinda de volta!</h2>
+        <p id="welcomeLast">—</p>
+      </div>
+      <div class="wc-body">
+        <div class="resume-grid">
+          <div class="resume-tile"><div class="k">Módulo atual</div><div class="v" id="wbModule">—</div></div>
+          <div class="resume-tile"><div class="k">Aula atual</div><div class="v" id="wbLesson">—</div></div>
+        </div>
+        <div class="completion-meter">
+          <div class="lbl"><span>Progresso geral</span><span id="wbProgPct">0%</span></div>
+          <div class="bar"><i id="wbProgBar" style="width:0%"></i></div>
+        </div>
+        <div class="wc-actions" style="margin-top:24px">
+          <button class="wc-btn primary" id="resumeBtn">▶ Continuar de onde parei</button>
+          <button class="wc-btn ghost" id="importNewBtn">📂 Importar novo dossiê</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MAIN APP ============ -->
+<div id="app" class="hidden">
+
+  <!-- Toolbar -->
+  <header class="toolbar">
+    <div class="brand">
+      <div class="brand-mark">EC</div>
+      <div class="brand-text">
+        <span class="brand-title">English Communication Lab</span>
+        <span class="brand-sub">Dashboard v2.0 · Mentoria em Inglês</span>
+      </div>
+    </div>
+    <div class="toolbar-spacer"></div>
+    <div class="platform-switch" title="Plataformas irmãs compartilham a mesma arquitetura">
+      🔁 <b>English Lab</b> ↔ Comunicação Estratégica
+    </div>
+    <div class="tool-actions">
+      <button class="tbtn" id="tbImport"><span class="ic">📂</span><span class="lbl">Importar Dossiê</span></button>
+      <button class="tbtn" id="tbSave"><span class="ic">💾</span><span class="lbl">Salvar Sessão</span></button>
+      <button class="tbtn primary" id="tbUpdate"><span class="ic">🔄</span><span class="lbl">Atualizar Dossiê</span></button>
+      <button class="tbtn danger" id="tbClear"><span class="ic">🗑</span><span class="lbl">Limpar Sessão</span></button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Rail -->
+    <aside class="rail">
+      <div class="session-panel">
+        <div class="sp-row"><span class="k">Status</span><span class="v"><span class="save-status"><span class="save-dot" id="saveDot"></span><span id="saveStatusText">Tudo salvo</span></span></span></div>
+        <div class="sp-divider"></div>
+        <div class="sp-row"><span class="k">Módulo</span><span class="v" id="spModule">—</span></div>
+        <div class="sp-row"><span class="k">Aula</span><span class="v" id="spLesson">—</span></div>
+        <div class="sp-row"><span class="k">Progresso geral</span><span class="v" id="spProgress">0%</span></div>
+        <div class="sp-row"><span class="k">Tempo da aula</span><span class="v" id="spTime">~20 min</span></div>
+        <div class="sp-divider"></div>
+        <div class="sp-row"><span class="k">Próximo objetivo</span></div>
+        <div class="sp-row"><span class="v" id="spNext" style="text-align:left;color:var(--blue-700);font-size:11.5px">—</span></div>
+        <div class="sp-divider"></div>
+        <div class="sp-row"><span class="k">Último salvamento</span><span class="v" id="spSaved" style="font-size:11px">—</span></div>
+      </div>
+
+      <div class="rail-label">Navegação</div>
+      <button class="nav-item" data-view="overview"><span class="nic">◎</span> Visão geral</button>
+      <button class="nav-item" data-view="lesson"><span class="nic">📖</span> Aula atual</button>
+      <button class="nav-item" data-view="library"><span class="nic">📚</span> Biblioteca Viva <span class="cnt" id="libCount">0</span></button>
+      <button class="nav-item" data-view="flashcards"><span class="nic">🃏</span> Flashcards</button>
+      <button class="nav-item" data-view="immersion"><span class="nic">🌐</span> Imersão</button>
+      <button class="nav-item" data-view="simulation"><span class="nic">🎭</span> Simulação</button>
+
+      <div class="rail-label">Trilha de Aprendizagem</div>
+      <div class="track-rail" id="trackRail"></div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main" id="mainContent"></main>
+  </div>
+</div>
+
+<!-- ============ Generic modal ============ -->
+<div class="overlay" id="overlay">
+  <div class="modal"><div class="modal-pad" id="modalBody"></div></div>
+</div>
+
+<div class="toast-zone" id="toastZone"></div>
+<input type="file" id="fileInput" accept=".json,application/json" class="hidden">
+
+<script>
+/* =====================================================================
+   ENGLISH COMMUNICATION LAB — Dashboard v2.0
+   Arquitetura de dois estados:
+   (1) Estado Oficial  -> dossie.json (importado/exportado)
+   (2) Estado Local    -> localStorage (autosave contínuo)
+   ===================================================================== */
+
+const LS_KEY = "ecl_dossie_v2";       // estado oficial espelhado
+const LS_LOCAL = "ecl_local_v2";      // estado local (sessão)
+const PLATFORM_VERSION = "2.0.0";
+
+/* ---------------- DOSSIÊ PADRÃO EMBUTIDO ----------------
+   Carregado no "Começar com a trilha padrão". Carrega a trilha,
+   biblioteca, competências e estado inicial. O mentor evolui este
+   arquivo a cada avaliação. ----------------------------------------- */
+const DEFAULT_DOSSIE = {
+  meta:{
+    platform:"English Communication Lab",
+    platformVersion:PLATFORM_VERSION,
+    dossieVersion:1,
+    studentName:"Aluna",
+    createdAt:new Date().toISOString(),
+    updatedAt:new Date().toISOString(),
+    currentModule:"m1",
+    currentLesson:"m1l1",
+    immersionLevel:1
+  },
+  progress:{ overallPercent:0, completedLessons:[], completedModules:[] },
+  competencies:{
+    grammar:35, vocabulary:40, naturalness:25, clarity:38,
+    fluency:22, confidence:30, listening:32, speaking:20, writing:42, reading:48
+  },
+  stats:{ studyMinutes:0, lessonsDone:0, exercisesDone:0, simulationsDone:0, streakDays:0, masteredExpressions:0 },
+  history:[],
+  track:[], // preenchido por TRACK_CONTENT abaixo
+  library:{} // preenchido por LIBRARY_SEED abaixo
+};
+
+/* ---------------- CONTEÚDO DA TRILHA ---------------- */
+const TRACK_CONTENT = [
+  {
+    id:"m1", title:"Thinking in English", subtitle:"Pensar direto, sem traduzir",
+    lessons:[
+      {
+        id:"m1l1", title:"Eliminating mental translation", minutes:22,
+        intro:"A tradução mental é o maior freio da fluência. Esta aula constrói o hábito de acessar o inglês diretamente, a partir de imagens, sensações e contexto — não de palavras em português.",
+        objectives:[
+          "Entender por que traduzir mentalmente trava a fala",
+          "Praticar a associação direta imagem → inglês",
+          "Construir um 'gatilho de inglês' para o dia a dia"
+        ],
+        theory:"Quando você traduz, sua mente faz três passos: ouve em inglês → converte para português → pensa a resposta em português → traduz de volta. São quatro operações para uma única frase. Falantes fluentes pulam o meio: estímulo → resposta em inglês. O caminho para isso não é estudar mais regras, e sim **reduzir o atrito** entre o conceito e a palavra inglesa, criando ligações diretas e repetidas em contexto.",
+        examples:[
+          {en:"I'm running late.", pt:"Estou atrasada.", note:"Não pense 'atrasada → late'. Associe a sensação de pressa ao som 'running late'."},
+          {en:"It's up to you.", pt:"Depende de você / Você decide.", note:"Expressão inteira como bloco. Traduzir palavra a palavra ('é para cima de você') destrói o sentido."},
+          {en:"I'll get back to you.", pt:"Eu te retorno depois.", note:"Bloco fixo para e-mails e reuniões. Memorize como unidade."}
+        ],
+        vocab:[
+          {w:"to picture", ipa:"/ˈpɪk.tʃɚ/", d:"imaginar, visualizar", ex:"Picture the scene before speaking."},
+          {w:"chunk", ipa:"/tʃʌŋk/", d:"bloco de linguagem (grupo de palavras)", ex:"Learn chunks, not single words."},
+          {w:"on the spot", ipa:"/ɒn ðə spɒt/", d:"na hora, de improviso", ex:"I had to answer on the spot."},
+          {w:"to come naturally", ipa:"", d:"vir naturalmente", ex:"With practice, it comes naturally."}
+        ],
+        naturalExpressions:[
+          "Let me think for a second…",
+          "How can I put this…",
+          "What I mean is…",
+          "The thing is…"
+        ],
+        register:{
+          formal:{label:"Formal / Profissional", text:"Could you clarify what you mean?"},
+          informal:{label:"Informal / Cotidiano", text:"Wait, what do you mean?"}
+        },
+        culture:"Em inglês, hesitar em voz alta é normal e até bem-visto: 'um…', 'let me see…' mostram que você está raciocinando, não travando. Tentar produzir frases perfeitas em silêncio soa menos natural do que pensar em voz alta com fillers.",
+        mistakes:[
+          {wrong:"I have 30 years.", right:"I'm 30 (years old).", note:"Idade usa <b>to be</b>, não <b>to have</b>."},
+          {wrong:"Explain me this.", right:"Explain this to me.", note:"<b>Explain</b> exige <b>to</b> antes do objeto indireto."},
+          {wrong:"I'm agree.", right:"I agree.", note:"<b>Agree</b> já é verbo; não use <b>to be</b>."}
+        ],
+        exercises:[
+          {type:"mc", q:"Qual é a forma mais natural?", options:["Depends of you.","It's up to you.","Is in your hands the decision.","You that decide."], answer:1},
+          {type:"mc", q:"Complete: 'Sorry, I'm running ___.'", options:["delay","late","lated","behind time"], answer:1},
+          {type:"open", q:"Descreva sua manhã em 3 frases curtas, em inglês, sem traduzir do português. Pense em imagens.", adv:false},
+        ],
+        advancedExercises:[
+          {type:"open", q:"Grave-se (ou escreva) explicando o que você faz no trabalho por 60 segundos, usando pelo menos 2 chunks da aula. Traga para a conversa para avaliação de naturalidade.", adv:true}
+        ],
+        checklist:[
+          "Pratiquei associação imagem → inglês por 5 minutos",
+          "Memorizei 4 chunks como blocos",
+          "Falei em voz alta usando fillers",
+          "Fiz os exercícios progressivos",
+          "Trouxe minhas respostas abertas para a conversa"
+        ],
+        criteria:"Aula concluída quando todos os itens do checklist estiverem marcados e as respostas abertas tiverem sido avaliadas pelo mentor.",
+        summary:"Fluência começa cortando o intermediário português. Aprenda chunks, pense em imagens, e use fillers para ganhar tempo sem travar."
+      },
+      {
+        id:"m1l2", title:"Natural sentence order", minutes:20,
+        intro:"A ordem das palavras em inglês é mais rígida que em português. Dominar o esqueleto Sujeito–Verbo–Objeto e a posição de advérbios destrava frases naturais.",
+        objectives:["Internalizar a ordem SVO","Posicionar advérbios corretamente","Evitar inversões típicas de quem traduz"],
+        theory:"O inglês adora a sequência **Sujeito + Verbo + Objeto**, e depois **Lugar antes de Tempo** quando há ambos. Quem traduz do português tende a espalhar os elementos como na língua materna — e o resultado soa estranho mesmo sem erro de gramática.",
+        examples:[
+          {en:"I study English every day at home.", pt:"", note:"Ordem: verbo → objeto → (modo) → lugar → tempo."},
+          {en:"She always arrives early.", pt:"", note:"Advérbio de frequência vem ANTES do verbo principal."},
+          {en:"We had a great meeting yesterday.", pt:"", note:"Tempo ('yesterday') ao final."}
+        ],
+        vocab:[
+          {w:"word order", ipa:"", d:"ordem das palavras", ex:"Word order matters in English."},
+          {w:"adverb", ipa:"/ˈæd.vɜːb/", d:"advérbio", ex:"Place the adverb correctly."},
+          {w:"to flow", ipa:"/floʊ/", d:"fluir", ex:"The sentence flows naturally."}
+        ],
+        naturalExpressions:["By the way…","To be honest…","As far as I know…"],
+        register:{formal:{label:"Formal",text:"I would like to schedule a meeting for tomorrow."},informal:{label:"Informal",text:"Let's meet tomorrow."}},
+        culture:"Inverter a ordem para dar ênfase ('Never have I seen…') existe, mas é raro e formal. No dia a dia, mantenha SVO simples — soa mais confiante.",
+        mistakes:[
+          {wrong:"I like very much coffee.", right:"I like coffee very much.", note:"'Very much' vai ao final."},
+          {wrong:"Always I drink tea.", right:"I always drink tea.", note:"Frequência antes do verbo."}
+        ],
+        exercises:[
+          {type:"mc",q:"Qual frase está na ordem natural?",options:["Every day I to the gym go.","I go to the gym every day.","To the gym I go every day.","I to the gym go every day."],answer:1},
+          {type:"open",q:"Escreva 3 frases sobre sua rotina usando lugar + tempo corretamente.",adv:false}
+        ],
+        advancedExercises:[{type:"open",q:"Reescreva um parágrafo do seu trabalho corrigindo a ordem das palavras. Traga para avaliação.",adv:true}],
+        checklist:["Internalizei SVO","Posicionei advérbios de frequência","Fiz os exercícios","Trouxe respostas para a conversa"],
+        criteria:"Concluída quando o checklist estiver completo e avaliado.",
+        summary:"SVO + lugar antes de tempo + frequência antes do verbo = frases que soam nativas."
+      },
+      {
+        id:"m1l3", title:"Building thoughts in English", minutes:24,
+        intro:"Construir um pensamento completo — não só frases isoladas — é o que separa quem 'sabe inglês' de quem 'se comunica em inglês'.",
+        objectives:["Conectar ideias com linkers","Estruturar uma opinião","Pensar em parágrafos falados"],
+        theory:"Comunicação real encadeia ideias: você abre, desenvolve e fecha. Os **linkers** (first, also, however, so, in the end) são o cimento. Pensar em blocos de 2–3 frases conectadas torna a fala mais fluida e confiante.",
+        examples:[
+          {en:"First, let me give you some context. Then I'll explain the issue. Finally, I'll suggest a solution.",pt:"",note:"Estrutura de abertura clássica em reuniões."},
+          {en:"I see your point, however I'd approach it differently.",pt:"",note:"Discordar com elegância."}
+        ],
+        vocab:[
+          {w:"linker", ipa:"", d:"conector de ideias", ex:"Use linkers to connect thoughts."},
+          {w:"to elaborate", ipa:"/ɪˈlæb.ə.reɪt/", d:"detalhar, desenvolver", ex:"Can you elaborate on that?"},
+          {w:"to wrap up", ipa:"", d:"concluir, encerrar", ex:"Let me wrap up my point."}
+        ],
+        naturalExpressions:["Let me give you some context…","To sum up…","On top of that…","That said…"],
+        register:{formal:{label:"Formal",text:"Allow me to elaborate on the key points."},informal:{label:"Informal",text:"Let me break it down for you."}},
+        culture:"Falantes nativos sinalizam a estrutura ('first… then… finally') para ajudar o ouvinte. Isso transmite clareza e liderança, muito valorizado em ambientes profissionais.",
+        mistakes:[
+          {wrong:"In resume, ...", right:"To sum up, ... / In short, ...", note:"'In resume' não existe nesse sentido."},
+          {wrong:"How I can say...", right:"How can I say... / How should I put it...", note:"Inversão na pergunta indireta de hesitação."}
+        ],
+        exercises:[
+          {type:"mc",q:"Qual conector indica contraste?",options:["also","however","first","so"],answer:1},
+          {type:"open",q:"Dê sua opinião sobre trabalho remoto em 4 frases conectadas com linkers (first / also / however / to sum up).",adv:false}
+        ],
+        advancedExercises:[{type:"open",q:"Estruture uma fala de 90s defendendo uma decisão técnica, com abertura, desenvolvimento e fechamento. Traga para a conversa.",adv:true}],
+        checklist:["Usei pelo menos 3 linkers","Estruturei abertura/desenvolvimento/fechamento","Fiz os exercícios","Trouxe respostas para avaliação"],
+        criteria:"Concluída quando o checklist estiver completo e avaliado.",
+        summary:"Pense em blocos conectados. Sinalize a estrutura. É isso que soa fluente e profissional."
+      }
+    ]
+  },
+  {
+    id:"m2", title:"Everyday English", subtitle:"Rotina, viagens, situações reais",
+    lessons:[
+      {id:"m2l1", title:"Daily routine & small talk", minutes:20, outline:["rotina","cumprimentos","small talk"]},
+      {id:"m2l2", title:"Travel: airport & hotel", minutes:22, outline:["aeroporto","hotel","check-in"]},
+      {id:"m2l3", title:"Restaurants & shopping", minutes:20, outline:["restaurantes","compras","pedidos"]},
+      {id:"m2l4", title:"At the gym & errands", minutes:18, outline:["academia","tarefas do dia"]}
+    ]
+  },
+  {
+    id:"m3", title:"Professional Communication", subtitle:"Reuniões, feedback, negociação",
+    lessons:[
+      {id:"m3l1", title:"Running & joining meetings", minutes:24, outline:["reuniões","agenda","follow-up"]},
+      {id:"m3l2", title:"Networking with confidence", minutes:20, outline:["networking","introduções"]},
+      {id:"m3l3", title:"Giving & receiving feedback", minutes:22, outline:["feedback","crítica construtiva"]},
+      {id:"m3l4", title:"Presentations that land", minutes:26, outline:["apresentações","storytelling básico"]},
+      {id:"m3l5", title:"Negotiation essentials", minutes:24, outline:["negociação","propostas"]}
+    ]
+  },
+  {
+    id:"m4", title:"Engineering English", subtitle:"Projetos, normas, requisitos, qualidade",
+    lessons:[
+      {id:"m4l1", title:"Talking about projects", minutes:24, outline:["projetos","cronograma","escopo"]},
+      {id:"m4l2", title:"Electrical engineering vocabulary", minutes:26, outline:["engenharia elétrica","componentes"]},
+      {id:"m4l3", title:"Product development", minutes:24, outline:["desenvolvimento de produto"]},
+      {id:"m4l4", title:"Standards & requirements", minutes:22, outline:["normas","requisitos"]},
+      {id:"m4l5", title:"Testing & quality", minutes:22, outline:["testes","qualidade"]}
+    ]
+  },
+  {
+    id:"m5", title:"Executive Communication", subtitle:"Liderança, influência, decisão",
+    lessons:[
+      {id:"m5l1", title:"Executive presentations", minutes:28, outline:["apresentações executivas"]},
+      {id:"m5l2", title:"Leadership language", minutes:24, outline:["liderança","direção"]},
+      {id:"m5l3", title:"Influence & persuasion", minutes:24, outline:["influência","persuasão"]},
+      {id:"m5l4", title:"Storytelling for impact", minutes:26, outline:["storytelling"]},
+      {id:"m5l5", title:"Decision-making communication", minutes:24, outline:["tomada de decisão"]}
+    ]
+  }
+];
+
+/* ---------------- BIBLIOTECA (sementes) ---------------- */
+const LIBRARY_SEED = {
+  vocabulary:{icon:"🔤", name:"Vocabulary", items:[
+    {term:"to picture", def:"imaginar, visualizar"},
+    {term:"chunk", def:"bloco de linguagem"},
+    {term:"on the spot", def:"na hora, de improviso"}
+  ]},
+  engineeringVocabulary:{icon:"⚙️", name:"Engineering Vocabulary", items:[]},
+  businessVocabulary:{icon:"💼", name:"Business Vocabulary", items:[]},
+  executiveVocabulary:{icon:"👔", name:"Executive Vocabulary", items:[]},
+  grammar:{icon:"📐", name:"Grammar", items:[
+    {term:"to be (age)", def:"idade usa to be, não to have"}
+  ]},
+  phrasalVerbs:{icon:"🔗", name:"Phrasal Verbs", items:[
+    {term:"to get back to (someone)", def:"retornar contato"},
+    {term:"to wrap up", def:"concluir, encerrar"}
+  ]},
+  idioms:{icon:"💬", name:"Idioms", items:[]},
+  sentencePatterns:{icon:"🧩", name:"Sentence Patterns", items:[
+    {term:"It's up to you.", def:"Você decide / depende de você"}
+  ]},
+  collocations:{icon:"🔄", name:"Collocations", items:[
+    {term:"to make a decision", def:"tomar uma decisão"}
+  ]},
+  emailTemplates:{icon:"✉️", name:"Email Templates", items:[]},
+  meetingExpressions:{icon:"📅", name:"Meeting Expressions", items:[
+    {term:"Let me give you some context.", def:"abertura de reunião"}
+  ]},
+  presentationExpressions:{icon:"🖥️", name:"Presentation Expressions", items:[]},
+  commonMistakes:{icon:"⚠️", name:"Common Mistakes", items:[
+    {term:"Explain me → Explain to me", def:"explain exige 'to'"}
+  ]},
+  speakingStrategies:{icon:"🗣️", name:"Speaking Strategies", items:[
+    {term:"How can I put this…", def:"filler para ganhar tempo"}
+  ]},
+  listeningStrategies:{icon:"👂", name:"Listening Strategies", items:[]},
+  writingTemplates:{icon:"📝", name:"Writing Templates", items:[]},
+  mastered:{icon:"✅", name:"Expressões dominadas", items:[]},
+  developing:{icon:"🌱", name:"Expressões em desenvolvimento", items:[
+    {term:"It's up to you.", def:"em prática"},
+    {term:"I'll get back to you.", def:"em prática"}
+  ]}
+};
+
+/* ---------------- MODOS ---------------- */
+const MODES = [
+  {id:"aula", label:"📖 Aula"},
+  {id:"exercicios", label:"✍️ Exercícios"},
+  {id:"conversacao", label:"💬 Conversação"},
+  {id:"speaking", label:"🗣️ Speaking"},
+  {id:"listening", label:"👂 Listening"},
+  {id:"reading", label:"📰 Reading"},
+  {id:"writing", label:"📝 Writing"},
+  {id:"shadowing", label:"🔊 Shadowing"},
+  {id:"revisao", label:"🔁 Revisão (SRS)"},
+  {id:"simulacao", label:"🎭 Simulação"}
+];
+
+/* ---------------- IMERSÃO ---------------- */
+const IMMERSION = [
+  {lv:1, name:"Português base", desc:"Explicações em português, vocabulário em inglês."},
+  {lv:2, name:"Bilíngue", desc:"Explicações parcialmente em inglês, feedback bilíngue."},
+  {lv:3, name:"Quase tudo em inglês", desc:"Aulas em inglês, conversação longa, estudos de caso."},
+  {lv:4, name:"Imersão total", desc:"Tudo em inglês. Português só quando essencial."}
+];
+const IMMERSION_CHALLENGES = [
+  "Explain your day in English","Present a project","Defend a decision",
+  "Write a professional email","Lead a meeting","Explain a technical problem",
+  "Do a mock interview","Answer unexpected questions"
+];
+
+/* ---------------- SIMULAÇÕES ---------------- */
+const SIMULATIONS = [
+  {id:"interview", icon:"🎤", name:"Job interview", desc:"Entrevista de emprego em inglês."},
+  {id:"techmeeting", icon:"🛠️", name:"Technical meeting", desc:"Reunião técnica com a equipe."},
+  {id:"presentation", icon:"📊", name:"Presentation", desc:"Apresente um projeto para stakeholders."},
+  {id:"client", icon:"🤝", name:"Client conversation", desc:"Conversa com um cliente internacional."},
+  {id:"supplier", icon:"📦", name:"Supplier conversation", desc:"Negocie com um fornecedor."},
+  {id:"networking", icon:"🌍", name:"Networking", desc:"Evento de networking profissional."},
+  {id:"travel", icon:"✈️", name:"Travel", desc:"Situações de viagem."},
+  {id:"hotel", icon:"🏨", name:"Hotel", desc:"Check-in, pedidos e problemas no hotel."},
+  {id:"airport", icon:"🛫", name:"Airport", desc:"Embarque, conexões e imigração."}
+];
+const EVAL_AXES = ["Grammar","Vocabulary","Naturalness","Clarity","Fluency","Confidence","Context fit"];
+</script>
+
+<script>
+/* =====================================================================
+   ENGINE
+   ===================================================================== */
+let DOSSIE = null;   // estado oficial em memória
+let LOCAL = null;    // estado local (sessão)
+let saveTimer = null;
+
+const $  = (s,el=document)=>el.querySelector(s);
+const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
+const el = (tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;};
+const fmtDate = d => new Date(d).toLocaleString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"});
+const todayKey = ()=> new Date().toISOString().slice(0,10);
+
+/* ---------- LOCAL STATE default ---------- */
+function freshLocal(){
+  return {
+    currentView:"overview",
+    currentMode:"aula",
+    openLesson:null,          // lesson id being studied
+    scrollPos:0,
+    lessonProgress:{},        // {lessonId: {openSections:[], answers:{}, checklist:[]}}
+    flashcards:{deck:[], index:0, flipped:false},
+    favorites:[],
+    openMindmaps:[],
+    immersionLevel: 1,
+    ui:{},
+    lastAccess:new Date().toISOString()
+  };
+}
+
+/* ====================== STORAGE LAYER ====================== */
+function persistAll(silent){
+  setSaveStatus("saving");
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify(DOSSIE));
+    LOCAL.lastAccess = new Date().toISOString();
+    localStorage.setItem(LS_LOCAL, JSON.stringify(LOCAL));
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(()=>{ setSaveStatus("saved"); if(!silent) refreshSessionPanel(); },350);
+  }catch(e){
+    setSaveStatus("error");
+    toast("Não foi possível salvar localmente. Verifique o espaço do navegador.","warn");
+  }
+}
+function autosave(){ persistAll(true); }
+
+function loadFromStorage(){
+  try{
+    const d = localStorage.getItem(LS_KEY);
+    const l = localStorage.getItem(LS_LOCAL);
+    if(d) DOSSIE = JSON.parse(d);
+    if(l) LOCAL = JSON.parse(l);
+    return !!d;
+  }catch(e){ return false; }
+}
+
+function buildDossieFromDefault(){
+  const d = JSON.parse(JSON.stringify(DEFAULT_DOSSIE));
+  d.track = JSON.parse(JSON.stringify(TRACK_CONTENT));
+  d.library = JSON.parse(JSON.stringify(LIBRARY_SEED));
+  return d;
+}
+
+/* ====================== SAVE STATUS ====================== */
+function setSaveStatus(state){
+  const dot = $("#saveDot"), txt = $("#saveStatusText");
+  if(!dot) return;
+  dot.className = "save-dot" + (state==="saving"?" saving":"");
+  txt.textContent = state==="saving" ? "Salvando…" : state==="error" ? "Erro ao salvar" : "Tudo salvo";
+  if(state!=="saving"){ const sp=$("#spSaved"); if(sp) sp.textContent = fmtDate(Date.now()); }
+}
+
+/* ====================== TOAST ====================== */
+function toast(msg,type){
+  const z=$("#toastZone"); const t=el("div","toast"+(type?" "+type:""));
+  t.innerHTML = (type==="good"?"✓ ":type==="warn"?"⚠ ":"")+msg;
+  z.appendChild(t);
+  setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(()=>t.remove(),300);},2800);
+}
+
+/* ====================== MODAL ====================== */
+function openModal(html){ $("#modalBody").innerHTML = html; $("#overlay").classList.add("show"); }
+function closeModal(){ $("#overlay").classList.remove("show"); }
+$("#overlay").addEventListener("click",e=>{ if(e.target.id==="overlay") closeModal(); });
+
+/* ====================== HELPERS (track) ====================== */
+function getModule(id){ return DOSSIE.track.find(m=>m.id===id); }
+function getLesson(id){
+  for(const m of DOSSIE.track){ const l=(m.lessons||[]).find(x=>x.id===id); if(l) return {lesson:l,module:m}; }
+  return null;
+}
+function lessonStatus(lid){
+  if(DOSSIE.progress.completedLessons.includes(lid)) return "done";
+  const flat = flatLessons();
+  const idx = flat.findIndex(x=>x.lesson.id===lid);
+  if(idx===0) return "current";
+  // current if previous is done OR it is the saved current
+  if(DOSSIE.meta.currentLesson===lid) return "current";
+  const prev = flat[idx-1];
+  if(prev && DOSSIE.progress.completedLessons.includes(prev.lesson.id)) return "current";
+  return "locked";
+}
+function flatLessons(){
+  const out=[]; DOSSIE.track.forEach(m=>(m.lessons||[]).forEach(l=>out.push({lesson:l,module:m}))); return out;
+}
+function moduleProgress(m){
+  const ls=m.lessons||[]; if(!ls.length) return 0;
+  const done=ls.filter(l=>DOSSIE.progress.completedLessons.includes(l.id)).length;
+  return Math.round(done/ls.length*100);
+}
+function computeOverall(){
+  const flat=flatLessons(); if(!flat.length) return 0;
+  return Math.round(DOSSIE.progress.completedLessons.length/flat.length*100);
+}
+
+/* ====================== APP BOOT ====================== */
+function startApp(){
+  $("#screenOnboard").classList.add("hidden");
+  $("#screenWelcome").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  DOSSIE.meta.immersionLevel = DOSSIE.meta.immersionLevel || 1;
+  LOCAL.immersionLevel = LOCAL.immersionLevel || DOSSIE.meta.immersionLevel;
+  renderTrackRail();
+  switchView(LOCAL.currentView||"overview");
+  refreshSessionPanel();
+  setSaveStatus("saved");
+  // restore scroll
+  setTimeout(()=>{ if(LOCAL.scrollPos) window.scrollTo(0,LOCAL.scrollPos); },200);
+}
+
+/* ====================== SESSION PANEL ====================== */
+function refreshSessionPanel(){
+  DOSSIE.progress.overallPercent = computeOverall();
+  const curL = getLesson(DOSSIE.meta.currentLesson);
+  const mod = getModule(DOSSIE.meta.currentModule) || (curL&&curL.module);
+  $("#spModule").textContent = mod ? mod.title : "—";
+  $("#spLesson").textContent = curL ? curL.lesson.title : "—";
+  $("#spProgress").textContent = DOSSIE.progress.overallPercent+"%";
+  $("#spTime").textContent = curL ? "~"+(curL.lesson.minutes||20)+" min" : "—";
+  $("#spNext").textContent = nextObjective();
+  $("#libCount").textContent = libTotal();
+}
+function nextObjective(){
+  const flat=flatLessons();
+  const nextIncomplete = flat.find(x=>!DOSSIE.progress.completedLessons.includes(x.lesson.id));
+  return nextIncomplete ? "Concluir: "+nextIncomplete.lesson.title : "Trilha completa! 🎉";
+}
+function libTotal(){
+  return Object.values(DOSSIE.library||{}).reduce((s,c)=>s+((c.items||[]).length),0);
+}
+
+/* ====================== TRACK RAIL ====================== */
+function renderTrackRail(){
+  const rail=$("#trackRail"); rail.innerHTML="";
+  DOSSIE.track.forEach(m=>{
+    const mp=moduleProgress(m);
+    const done = DOSSIE.progress.completedModules.includes(m.id) || mp===100;
+    const isCurrent = m.id===DOSSIE.meta.currentModule;
+    // module is locked if first lesson is locked
+    const firstL = (m.lessons||[])[0];
+    const locked = firstL ? lessonStatus(firstL.id)==="locked" : false;
+    const node=el("div","track-node "+(done?"done ":"")+(isCurrent?"current ":"")+(locked?"locked":""));
+    node.innerHTML=`
+      <span class="track-dot"></span>
+      <div class="track-meta">
+        <span class="tn">${m.title}</span>
+        <span class="ts">${(m.lessons||[]).length} aulas · ${mp}%</span>
+        <span class="track-prog"><i style="width:${mp}%"></i></span>
+      </div>`;
+    node.onclick=()=>{ if(!locked){ DOSSIE.meta.currentModule=m.id; openModuleFirstLesson(m); } else toast("Conclua o módulo anterior para desbloquear.","warn"); };
+    rail.appendChild(node);
+  });
+}
+function openModuleFirstLesson(m){
+  const next=(m.lessons||[]).find(l=>!DOSSIE.progress.completedLessons.includes(l.id)) || (m.lessons||[])[0];
+  if(next){ LOCAL.openLesson=next.id; DOSSIE.meta.currentLesson=next.id; }
+  switchView("lesson"); autosave();
+}
+
+/* ====================== NAV ====================== */
+function switchView(view){
+  LOCAL.currentView=view;
+  $$(".nav-item").forEach(b=>b.classList.toggle("active", b.dataset.view===view));
+  const main=$("#mainContent");
+  main.innerHTML="";
+  ({overview:renderOverview, lesson:renderLesson, library:renderLibrary,
+    flashcards:renderFlashcards, immersion:renderImmersion, simulation:renderSimulation}[view]||renderOverview)(main);
+  window.scrollTo(0,0);
+  autosave();
+  renderTrackRail();
+  refreshSessionPanel();
+}
+$$(".nav-item").forEach(b=> b.onclick=()=>switchView(b.dataset.view));
+
+/* ====================== VIEW: OVERVIEW ====================== */
+function renderOverview(main){
+  const s=DOSSIE.stats, c=DOSSIE.competencies;
+  const curL=getLesson(DOSSIE.meta.currentLesson);
+  main.appendChild(el("div","page-head",`
+    <div class="eyebrow"><span class="dash"></span>Visão geral</div>
+    <h1 class="page-title">Olá, ${DOSSIE.meta.studentName||"Aluna"} 👋</h1>
+    <p class="page-sub">Seu objetivo é fluência funcional para situações pessoais, profissionais e técnicas — pensar, comunicar e decidir em inglês. Continue de onde parou.</p>`));
+
+  // continue card
+  if(curL){
+    const cont=el("div","card card-pad");
+    cont.style.marginBottom="20px";
+    cont.style.display="flex"; cont.style.alignItems="center"; cont.style.gap="18px"; cont.style.flexWrap="wrap";
+    cont.innerHTML=`
+      <div style="flex:1;min-width:240px">
+        <div style="font-size:12px;color:var(--ink-400);font-weight:600;letter-spacing:.04em;text-transform:uppercase">Continuar estudando</div>
+        <div style="font-family:var(--font-display);font-size:22px;margin:4px 0 2px">${curL.lesson.title}</div>
+        <div style="font-size:13px;color:var(--ink-500)">${curL.module.title} · ~${curL.lesson.minutes||20} min</div>
+      </div>
+      <button class="btn solid" id="ovContinue">▶ Continuar</button>`;
+    main.appendChild(cont);
+    $("#ovContinue").onclick=()=>{ LOCAL.openLesson=curL.lesson.id; switchView("lesson"); };
+  }
+
+  // stats
+  const stats=el("div","grid grid-4"); stats.style.marginBottom="20px";
+  const tiles=[
+    {l:"Progresso geral",n:computeOverall()+"<small>%</small>",sub:DOSSIE.progress.completedLessons.length+" aulas concluídas"},
+    {l:"Tempo de estudo",n:Math.round((s.studyMinutes||0)/60)+"<small>h</small>",sub:(s.studyMinutes||0)+" min totais"},
+    {l:"Expressões dominadas",n:(DOSSIE.library.mastered?.items.length||0),sub:"na biblioteca viva"},
+    {l:"Simulações",n:(s.simulationsDone||0),sub:"realizadas"}
+  ];
+  tiles.forEach(t=>stats.appendChild(el("div","card stat",`<div class="lbl">${t.l}</div><div class="num">${t.n}</div><div class="sub">${t.sub}</div>`)));
+  main.appendChild(stats);
+
+  // competencies + track timeline
+  const row=el("div","grid grid-2"); row.style.alignItems="start";
+  const compCard=el("div","card card-pad");
+  compCard.innerHTML=`<div style="font-weight:600;margin-bottom:6px">Competências de comunicação</div>
+    <div style="font-size:12.5px;color:var(--ink-400);margin-bottom:12px">Avaliadas pelo mentor a cada módulo</div>`;
+  const labels={grammar:"Gramática",vocabulary:"Vocabulário",naturalness:"Naturalidade",clarity:"Clareza",fluency:"Fluência",confidence:"Confiança",listening:"Listening",speaking:"Speaking",writing:"Writing",reading:"Reading"};
+  Object.keys(labels).forEach(k=>{
+    const v=c[k]||0;
+    compCard.appendChild(el("div","comp-row",`<span class="cn">${labels[k]}</span><span class="cb"><span class="bar"><i style="width:${v}%"></i></span></span><span class="cv">${v}</span>`));
+  });
+  row.appendChild(compCard);
+
+  const tlCard=el("div","card card-pad");
+  tlCard.innerHTML=`<div style="font-weight:600;margin-bottom:6px">Linha do tempo da trilha</div>
+    <div style="font-size:12.5px;color:var(--ink-400);margin-bottom:14px">5 módulos · ${flatLessons().length} aulas</div>`;
+  DOSSIE.track.forEach(m=>{
+    const mp=moduleProgress(m);
+    const tl=el("div"); tl.style.marginBottom="14px";
+    tl.innerHTML=`<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:5px">
+      <span style="font-weight:600;color:var(--ink-800,#2a3445)">${m.title}</span><span style="color:var(--ink-400)">${mp}%</span></div>
+      <div class="bar ${mp===100?'':'blue'}"><i style="width:${mp}%"></i></div>
+      <div style="font-size:11.5px;color:var(--ink-400);margin-top:4px">${m.subtitle||""}</div>`;
+    tlCard.appendChild(tl);
+  });
+  row.appendChild(tlCard);
+  main.appendChild(row);
+}
+
+/* ====================== VIEW: LESSON ====================== */
+function lessonState(lid){
+  if(!LOCAL.lessonProgress[lid]) LOCAL.lessonProgress[lid]={openSections:["intro"],answers:{},checklist:[]};
+  return LOCAL.lessonProgress[lid];
+}
+function renderLesson(main){
+  const lid = LOCAL.openLesson || DOSSIE.meta.currentLesson;
+  const found = getLesson(lid);
+  if(!found){ main.appendChild(el("div","empty",`<div class="ei">📖</div><div class="et">Nenhuma aula selecionada</div><div class="es">Escolha um módulo na trilha à esquerda.</div>`)); return; }
+  const {lesson,module}=found;
+  DOSSIE.meta.currentLesson=lid; DOSSIE.meta.currentModule=module.id;
+  const st=lessonState(lid);
+
+  // header
+  main.appendChild(el("div","page-head",`
+    <div class="eyebrow"><span class="dash"></span>${module.title} · ~${lesson.minutes||20} min</div>
+    <h1 class="page-title">${lesson.title}</h1>`));
+
+  // mode tabs
+  const tabs=el("div","mode-tabs");
+  MODES.forEach(m=>{
+    const t=el("button","mode-tab"+(LOCAL.currentMode===m.id?" active":""),m.label);
+    t.onclick=()=>{ LOCAL.currentMode=m.id; if(m.id==="simulacao"){switchView("simulation");return;} if(m.id==="revisao"){switchView("flashcards");return;} renderLesson(main); autosave(); };
+    tabs.appendChild(t);
+  });
+  main.appendChild(tabs);
+
+  // If lesson is only an outline (modules 2-5), show preview
+  if(!lesson.theory){
+    const prev=el("div","card card-pad");
+    prev.innerHTML=`
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span style="font-size:22px">🧭</span><b>Aula em preparação</b></div>
+      <p style="color:var(--ink-600,#475160);font-size:14.5px">Esta aula faz parte da trilha e seu conteúdo completo será liberado conforme você avança. Foco previsto:</p>
+      <div class="mm-branch" style="justify-content:flex-start;margin-top:8px">
+        ${(lesson.outline||[]).map(o=>`<span class="mm-node"><b>${o}</b></span>`).join("")}
+      </div>
+      <p style="color:var(--ink-400);font-size:13px;margin-top:14px">Traga para a conversa o pedido <i>"prepare a aula ${lesson.id}"</i> e o mentor entrega o conteúdo completo, que você importa via dossiê atualizado.</p>`;
+    main.appendChild(prev);
+    renderLessonFooter(main,lesson,module,st);
+    return;
+  }
+
+  const wrap=el("div","lesson-wrap");
+  const sec=(id,icon,title,bodyHtml)=>{
+    const open=st.openSections.includes(id);
+    const s=el("div","lesson-section"+(open?" open":""));
+    s.innerHTML=`<div class="ls-head"><div class="ls-ico">${icon}</div><div class="ls-title">${title}</div><div class="ls-chev">▸</div></div><div class="ls-body">${bodyHtml}</div>`;
+    s.querySelector(".ls-head").onclick=()=>{
+      s.classList.toggle("open");
+      const i=st.openSections.indexOf(id);
+      if(s.classList.contains("open")){ if(i<0)st.openSections.push(id);} else if(i>=0) st.openSections.splice(i,1);
+      autosave();
+    };
+    wrap.appendChild(s);
+    return s;
+  };
+
+  sec("intro","✦","Introdução",`<p>${lesson.intro}</p>`);
+  sec("obj","◎","Objetivos",`<ul>${lesson.objectives.map(o=>`<li>${o}</li>`).join("")}</ul>`);
+  sec("theory","📘","Conteúdo teórico",`<p>${mdBold(lesson.theory)}</p>`);
+  sec("examples","💡","Exemplos comentados",
+    lesson.examples.map(e=>`<div class="example"><div class="en">${e.en}</div>${e.pt?`<div class="pt">${e.pt}</div>`:""}${e.note?`<div class="note">↳ ${e.note}</div>`:""}</div>`).join(""));
+  sec("vocab","🔤","Vocabulário novo",
+    `<div class="vocab-grid">${lesson.vocab.map(v=>`<div class="vcard"><div class="w">${v.w}</div>${v.ipa?`<div class="ipa">${v.ipa}</div>`:""}<div class="d">${v.d}</div>${v.ex?`<div class="ex">"${v.ex}"</div>`:""}</div>`).join("")}</div>
+     <button class="btn ghost" style="margin-top:12px;font-size:13px" onclick="addVocabToLibrary('${lid}')">＋ Enviar para a Biblioteca Viva</button>`);
+  sec("natural","🌿","Expressões naturais",`<ul>${lesson.naturalExpressions.map(e=>`<li>${e}</li>`).join("")}</ul>`);
+  sec("register","⚖️","Formal × Informal",
+    `<div class="register"><div class="reg-col formal"><div class="tag">${lesson.register.formal.label}</div><p>${lesson.register.formal.text}</p></div><div class="reg-col informal"><div class="tag">${lesson.register.informal.label}</div><p>${lesson.register.informal.text}</p></div></div>`);
+  sec("culture","🌍","Aspectos culturais",`<p>${lesson.culture}</p>`);
+  sec("mistakes","⚠️","Erros recorrentes",
+    lesson.mistakes.map(m=>`<div class="mistake"><span class="x">✗</span><div class="txt"><b>${m.wrong}</b></div></div><div class="mistake"><span class="ok">✓</span><div class="txt"><b>${m.right}</b> — ${m.note}</div></div>`).join(""));
+  sec("ex","✍️","Exercícios progressivos", renderExercises(lesson.exercises,lid,st,false));
+  if(lesson.advancedExercises) sec("exadv","🔥","Exercícios avançados", renderExercises(lesson.advancedExercises,lid,st,true));
+  sec("check","☑️","Checklist", renderChecklist(lesson.checklist,lid,st));
+  sec("criteria","🎯","Critérios de conclusão",`<p>${lesson.criteria}</p>`);
+  sec("summary","📌","Resumo",`<p>${lesson.summary}</p>`);
+
+  main.appendChild(wrap);
+  renderLessonFooter(main,lesson,module,st);
+}
+
+function mdBold(t){ return (t||"").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>"); }
+
+/* exercises */
+function renderExercises(list,lid,st,adv){
+  return list.map((ex,i)=>{
+    const key=(adv?"adv":"ex")+i;
+    const saved=st.answers[key];
+    if(ex.type==="mc"){
+      const opts=ex.options.map((o,oi)=>{
+        let cls="opt";
+        if(saved!=null){
+          if(oi===ex.answer) cls+=" correct";
+          else if(oi===saved && saved!==ex.answer) cls+=" wrong";
+        } else if(saved===oi) cls+=" selected";
+        return `<div class="${cls}" onclick="answerMC('${lid}','${key}',${oi},${ex.answer},this)"><span class="mk">${oi===ex.answer&&saved!=null?"✓":""}</span>${o}</div>`;
+      }).join("");
+      return `<div class="exercise"><div class="ex-q"><span class="num">${i+1}.</span>${ex.q}</div><div class="ex-options">${opts}</div><div class="ex-foot"><span class="ex-tag${adv?' adv':''}">${adv?'Avançado':'Múltipla escolha'}</span>${saved!=null?`<span style="font-size:12.5px;color:${saved===ex.answer?'var(--green-600)':'#c0563b'}">${saved===ex.answer?'Correto!':'Reveja a explicação'}</span>`:''}</div></div>`;
+    } else {
+      return `<div class="exercise ex-open"><div class="ex-q"><span class="num">${i+1}.</span>${ex.q}</div>
+        <textarea placeholder="Escreva sua resposta em inglês…" oninput="saveOpen('${lid}','${key}',this.value)">${saved||""}</textarea>
+        <div class="ex-foot"><span class="ex-tag${adv?' adv':''}">${adv?'Avançado · resposta aberta':'Resposta aberta'}</span><span style="font-size:12px;color:var(--ink-400)">↳ Traga para a conversa para correção</span></div></div>`;
+    }
+  }).join("");
+}
+function answerMC(lid,key,choice,correct,node){
+  const st=lessonState(lid); st.answers[key]=choice;
+  if(choice===correct){ DOSSIE.stats.exercisesDone=(DOSSIE.stats.exercisesDone||0)+1; toast("Correto!","good"); }
+  autosave(); renderLesson($("#mainContent"));
+}
+function saveOpen(lid,key,val){ const st=lessonState(lid); st.answers[key]=val; clearTimeout(saveTimer); saveTimer=setTimeout(autosave,500); setSaveStatus("saving"); }
+
+/* checklist */
+function renderChecklist(items,lid,st){
+  return `<div>${items.map((c,i)=>{
+    const done=st.checklist.includes(i);
+    return `<div class="check-item${done?' done':''}" onclick="toggleCheck('${lid}',${i})"><span class="check-box">${done?'✓':''}</span><span class="ct">${c}</span></div>`;
+  }).join("")}</div>`;
+}
+function toggleCheck(lid,i){
+  const st=lessonState(lid); const idx=st.checklist.indexOf(i);
+  if(idx<0) st.checklist.push(i); else st.checklist.splice(idx,1);
+  autosave(); renderLesson($("#mainContent"));
+}
+
+/* lesson footer / completion */
+function renderLessonFooter(main,lesson,module,st){
+  const total=(lesson.checklist||[]).length;
+  const done=total? st.checklist.length : 0;
+  const pct= total? Math.round(done/total*100) : 0;
+  const isComplete = DOSSIE.progress.completedLessons.includes(lesson.id);
+  const canComplete = total ? done===total : true;
+  const foot=el("div","lesson-foot");
+  foot.innerHTML=`
+    <div class="completion-meter">
+      <div class="lbl"><span>Progresso da aula (checklist)</span><span>${pct}%</span></div>
+      <div class="bar"><i style="width:${pct}%"></i></div>
+    </div>
+    <button class="btn ${isComplete?'ghost':'solid'}" id="completeBtn" ${(!canComplete&&!isComplete)?'style="opacity:.5;cursor:not-allowed"':''}>
+      ${isComplete?'✓ Aula concluída':'Concluir aula e liberar próxima'}
+    </button>`;
+  main.appendChild(foot);
+  $("#completeBtn").onclick=()=>{
+    if(isComplete){ toast("Esta aula já está concluída.","good"); return; }
+    if(!canComplete){ toast("Complete o checklist para concluir a aula.","warn"); return; }
+    completeLesson(lesson,module);
+  };
+}
+function completeLesson(lesson,module){
+  if(!DOSSIE.progress.completedLessons.includes(lesson.id)){
+    DOSSIE.progress.completedLessons.push(lesson.id);
+    DOSSIE.stats.lessonsDone=(DOSSIE.stats.lessonsDone||0)+1;
+    DOSSIE.stats.studyMinutes=(DOSSIE.stats.studyMinutes||0)+(lesson.minutes||20);
+    DOSSIE.history.push({type:"lesson_done",id:lesson.id,at:new Date().toISOString()});
+  }
+  // module completion
+  if(moduleProgress(module)===100 && !DOSSIE.progress.completedModules.includes(module.id)){
+    DOSSIE.progress.completedModules.push(module.id);
+    toast("Módulo concluído: "+module.title+" 🎉","good");
+  }
+  // unlock next
+  const flat=flatLessons();
+  const idx=flat.findIndex(x=>x.lesson.id===lesson.id);
+  const next=flat[idx+1];
+  if(next){ DOSSIE.meta.currentLesson=next.lesson.id; DOSSIE.meta.currentModule=next.module.id; LOCAL.openLesson=next.lesson.id; toast("Próxima aula liberada: "+next.lesson.title,"good"); }
+  else toast("Você concluiu toda a trilha! 🏆","good");
+  DOSSIE.progress.overallPercent=computeOverall();
+  persistAll();
+  renderLesson($("#mainContent"));
+  renderTrackRail(); refreshSessionPanel();
+}
+
+/* add vocab to library */
+function addVocabToLibrary(lid){
+  const f=getLesson(lid); if(!f) return;
+  const cat=DOSSIE.library.vocabulary; if(!cat.items) cat.items=[];
+  let added=0;
+  (f.lesson.vocab||[]).forEach(v=>{
+    if(!cat.items.some(x=>x.term===v.w)){ cat.items.push({term:v.w,def:v.d}); added++; }
+    const dev=DOSSIE.library.developing; if(dev && !dev.items.some(x=>x.term===v.w)) dev.items.push({term:v.w,def:"em prática"});
+  });
+  persistAll(); refreshSessionPanel();
+  toast(added?`${added} termos enviados para a biblioteca`:"Já estavam na biblioteca","good");
+}
+
+/* ====================== VIEW: LIBRARY ====================== */
+function renderLibrary(main){
+  main.appendChild(el("div","page-head",`
+    <div class="eyebrow"><span class="dash"></span>Biblioteca Viva</div>
+    <h1 class="page-title">Sua biblioteca cresce com você</h1>
+    <p class="page-sub">${libTotal()} itens acumulados. Cada aula, correção e simulação alimenta automaticamente estas categorias.</p>`));
+  const search=el("input","lib-search"); search.placeholder="Buscar termo, expressão ou categoria…";
+  main.appendChild(search);
+  const grid=el("div","lib-cat-grid"); main.appendChild(grid);
+  const draw=(filter)=>{
+    grid.innerHTML="";
+    Object.entries(DOSSIE.library).forEach(([key,cat])=>{
+      const items=(cat.items||[]);
+      const matches = !filter || cat.name.toLowerCase().includes(filter) || items.some(i=>(i.term+" "+i.def).toLowerCase().includes(filter));
+      if(!matches) return;
+      const target = items.length? Math.max(items.length,8) : 1;
+      const card=el("div","lib-cat");
+      card.innerHTML=`<div class="ci">${cat.icon}</div><div class="cn">${cat.name}</div><div class="cc">${items.length} ${items.length===1?'item':'itens'}</div><div class="cbar"><i style="width:${Math.min(100,items.length/target*100)}%"></i></div>`;
+      card.onclick=()=>openLibraryCategory(key,cat);
+      grid.appendChild(card);
+    });
+    if(!grid.children.length) grid.appendChild(el("div","empty",`<div class="ei">🔍</div><div class="et">Nada encontrado</div>`));
+  };
+  draw("");
+  search.oninput=()=>draw(search.value.trim().toLowerCase());
+}
+function openLibraryCategory(key,cat){
+  const items=cat.items||[];
+  openModal(`<h3>${cat.icon} ${cat.name}</h3><p class="lead">${items.length} ${items.length===1?'item':'itens'}</p>
+    ${items.length?items.map(i=>`<div style="padding:11px 0;border-bottom:1px solid var(--line-soft)"><b style="color:var(--blue-700)">${i.term}</b><div style="font-size:13px;color:var(--ink-500)">${i.def}</div></div>`).join(""):'<div class="empty"><div class="ei">🌱</div><div class="et">Vazia por enquanto</div><div class="es">Esta categoria será preenchida conforme você avança.</div></div>'}
+    <div class="modal-foot"><button class="btn solid" onclick="closeModal()">Fechar</button></div>`);
+}
+
+/* ====================== VIEW: FLASHCARDS / SRS ====================== */
+function buildDeck(){
+  const deck=[];
+  DOSSIE.track.forEach(m=>(m.lessons||[]).forEach(l=>(l.vocab||[]).forEach(v=>deck.push({w:v.w,ipa:v.ipa,d:v.d,ex:v.ex}))));
+  (DOSSIE.library.developing?.items||[]).forEach(i=>deck.push({w:i.term,d:i.def}));
+  return deck;
+}
+function renderFlashcards(main){
+  main.appendChild(el("div","page-head",`
+    <div class="eyebrow"><span class="dash"></span>Revisão · Repetição espaçada</div>
+    <h1 class="page-title">Flashcards</h1>
+    <p class="page-sub">Revise vocabulário e expressões. Avalie cada cartão para o sistema priorizar o que precisa de mais prática.</p>`));
+  let deck=LOCAL.flashcards.deck;
+  if(!deck||!deck.length){ deck=buildDeck(); LOCAL.flashcards.deck=deck; LOCAL.flashcards.index=0; }
+  if(!deck.length){ main.appendChild(el("div","empty",`<div class="ei">🃏</div><div class="et">Sem cartões ainda</div><div class="es">Estude aulas para gerar flashcards.</div>`)); return; }
+  let idx=Math.min(LOCAL.flashcards.index,deck.length-1);
+  const card=deck[idx];
+  const stage=el("div","flash-stage");
+  stage.innerHTML=`
+    <div class="flashcard${LOCAL.flashcards.flipped?' flipped':''}" id="fcard">
+      <div class="fc-inner">
+        <div class="fc-face fc-front"><div><div class="w">${card.w}</div>${card.ipa?`<div class="ipa">${card.ipa}</div>`:""}<div class="fc-hint">Clique para virar</div></div></div>
+        <div class="fc-face fc-back"><div><div class="d">${card.d}</div>${card.ex?`<div class="ex">"${card.ex}"</div>`:""}</div></div>
+      </div>
+    </div>`;
+  main.appendChild(stage);
+  const ctrl=el("div","flash-ctrl");
+  ctrl.innerHTML=`<button class="fc-nav" id="fcPrev">‹</button><span class="fc-count">${idx+1} / ${deck.length}</span><button class="fc-nav" id="fcNext">›</button>`;
+  main.appendChild(ctrl);
+  const grade=el("div","fc-grade");
+  grade.innerHTML=`<button class="gbtn again">Again</button><button class="gbtn hard">Hard</button><button class="gbtn good">Good</button><button class="gbtn easy">Easy</button>`;
+  main.appendChild(grade);
+  $("#fcard").onclick=()=>{ LOCAL.flashcards.flipped=!LOCAL.flashcards.flipped; $("#fcard").classList.toggle("flipped"); autosave(); };
+  const go=d=>{ LOCAL.flashcards.index=(idx+d+deck.length)%deck.length; LOCAL.flashcards.flipped=false; renderFlashcards($("#mainContent")); autosave(); };
+  $("#fcPrev").onclick=()=>go(-1); $("#fcNext").onclick=()=>go(1);
+  grade.querySelectorAll(".gbtn").forEach(b=>b.onclick=()=>{ DOSSIE.stats.exercisesDone=(DOSSIE.stats.exercisesDone||0); go(1); toast("Revisado","good"); });
+}
+
+/* ====================== VIEW: IMMERSION ====================== */
+function renderImmersion(main){
+  main.appendChild(el("div","page-head",`
+    <div class="eyebrow"><span class="dash"></span>Modo Imersão</div>
+    <h1 class="page-title">Imersão progressiva</h1>
+    <p class="page-sub">Aumente gradualmente a presença do inglês na plataforma. O nível ajusta o tom das aulas, do feedback e dos desafios.</p>`));
+  const grid=el("div","imm-levels");
+  IMMERSION.forEach(im=>{
+    const active=(LOCAL.immersionLevel||1)===im.lv;
+    const c=el("div","imm-card"+(active?" active":""));
+    c.innerHTML=`${active?'<span class="badge">Ativo</span>':''}<div class="lv">${im.lv}</div><div class="ln">${im.name}</div><div class="ld">${im.desc}</div>`;
+    c.onclick=()=>{ LOCAL.immersionLevel=im.lv; DOSSIE.meta.immersionLevel=im.lv; persistAll(); renderImmersion(main); toast("Nível de imersão: "+im.lv,"good"); };
+    grid.appendChild(c);
+  });
+  main.appendChild(grid);
+
+  const ch=el("div","card card-pad"); ch.style.marginTop="22px";
+  ch.innerHTML=`<div style="font-weight:600;margin-bottom:4px">Desafios de imersão</div>
+    <div style="font-size:12.5px;color:var(--ink-400);margin-bottom:14px">Escolha um e traga sua resposta para a conversa. Em inglês.</div>
+    <div class="mm-branch" style="justify-content:flex-start">${IMMERSION_CHALLENGES.map(c=>`<span class="mm-node" style="cursor:pointer" onclick="toast('Desafio: ${c}','good')"><b>${c}</b></span>`).join("")}</div>`;
+  main.appendChild(ch);
+
+  const day=el("div","card card-pad"); day.style.marginTop="16px";
+  day.innerHTML=`<div style="display:flex;gap:12px;align-items:center"><span style="font-size:24px">🌐</span>
+    <div><div style="font-weight:600">Dia de imersão total</div><div style="font-size:13px;color:var(--ink-500)">Em pontos da trilha, toda interação acontece em inglês. Ao final, você recebe uma análise completa da sua comunicação.</div></div>
+    <button class="btn solid" style="margin-left:auto" onclick="toast('Inicie um Dia de Imersão pela conversa: diga \\'começar dia de imersão\\'.','good')">Iniciar</button></div>`;
+  main.appendChild(day);
+}
+
+/* ====================== VIEW: SIMULATION ====================== */
+function renderSimulation(main){
+  main.appendChild(el("div","page-head",`
+    <div class="eyebrow"><span class="dash"></span>Modo Simulação</div>
+    <h1 class="page-title">Pratique situações reais</h1>
+    <p class="page-sub">Escolha um cenário e conduza a simulação na conversa. Depois, receba uma avaliação detalhada por critério.</p>`));
+  const grid=el("div","sim-grid");
+  SIMULATIONS.forEach(s=>{
+    const c=el("div","sim-card");
+    c.innerHTML=`<div class="si">${s.icon}</div><div class="sn">${s.name}</div><div class="sd">${s.desc}</div><div class="go">Iniciar simulação →</div>`;
+    c.onclick=()=>openSimulation(s);
+    grid.appendChild(c);
+  });
+  main.appendChild(grid);
+
+  const ev=el("div","card card-pad"); ev.style.marginTop="22px";
+  ev.innerHTML=`<div style="font-weight:600;margin-bottom:4px">Como você será avaliada</div>
+    <div style="font-size:12.5px;color:var(--ink-400);margin-bottom:14px">Após cada simulação, o mentor pontua e comenta cada eixo:</div>
+    <div class="eval-grid">${EVAL_AXES.map(a=>`<div style="border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-size:13px;font-weight:600;color:var(--blue-700)">${a}</div><div style="font-size:11px;color:var(--ink-400);margin-top:3px">0–100</div></div>`).join("")}</div>`;
+  main.appendChild(ev);
+}
+function openSimulation(s){
+  openModal(`<h3>${s.icon} ${s.name}</h3><p class="lead">${s.desc}</p>
+    <p style="font-size:14px;color:var(--ink-700)">Para iniciar, copie o comando abaixo e cole na conversa com o mentor:</p>
+    <div style="background:var(--blue-050);border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:14px;color:var(--blue-700);margin:12px 0">Vamos fazer a simulação: <b>${s.name}</b> (nível de imersão ${LOCAL.immersionLevel||1}).</div>
+    <p style="font-size:13px;color:var(--ink-500)">Ao final, peça: <i>"avalie minha simulação"</i> para receber notas em ${EVAL_AXES.join(", ")}.</p>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Fechar</button><button class="btn solid" id="simStart">Marcar como iniciada</button></div>`);
+  $("#simStart").onclick=()=>{ DOSSIE.stats.simulationsDone=(DOSSIE.stats.simulationsDone||0)+1; persistAll(); refreshSessionPanel(); closeModal(); toast("Simulação registrada. Conduza-a na conversa.","good"); };
+}
+
+/* ====================== DOSSIÊ IMPORT / EXPORT / VERSION ====================== */
+function importDossieFlow(){ $("#fileInput").value=""; $("#fileInput").click(); }
+$("#fileInput").addEventListener("change",e=>{
+  const file=e.target.files[0]; if(!file) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ handleImported(JSON.parse(r.result)); }catch(err){ toast("Arquivo inválido. Esperado um dossie.json.","warn"); } };
+  r.readAsText(file);
+});
+function handleImported(data){
+  if(!data.meta || !data.track){ toast("Estrutura de dossiê não reconhecida.","warn"); return; }
+  // version control
+  if(DOSSIE){
+    const incoming = data.meta.dossieVersion||0;
+    const current = DOSSIE.meta.dossieVersion||0;
+    if(incoming < current){
+      openModal(`<h3>⚠️ Dossiê mais antigo</h3>
+        <p class="lead">O arquivo importado é a versão <b>${incoming}</b> (${data.meta.updatedAt?fmtDate(data.meta.updatedAt):'sem data'}), anterior à sua sessão atual (versão <b>${current}</b>).</p>
+        <p style="font-size:14px;color:var(--ink-700)">Importar substituirá o progresso atual por uma versão anterior. Deseja continuar?</p>
+        <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn warn" id="forceImport">Importar mesmo assim</button></div>`);
+      $("#forceImport").onclick=()=>{ applyImported(data); closeModal(); };
+      return;
+    }
+  }
+  applyImported(data);
+}
+function applyImported(data){
+  DOSSIE=data;
+  if(!DOSSIE.library||!Object.keys(DOSSIE.library).length) DOSSIE.library=JSON.parse(JSON.stringify(LIBRARY_SEED));
+  if(!DOSSIE.track||!DOSSIE.track.length) DOSSIE.track=JSON.parse(JSON.stringify(TRACK_CONTENT));
+  if(!LOCAL) LOCAL=freshLocal();
+  LOCAL.openLesson=DOSSIE.meta.currentLesson;
+  LOCAL.immersionLevel=DOSSIE.meta.immersionLevel||1;
+  persistAll();
+  startApp();
+  toast("Dossiê importado · versão "+(DOSSIE.meta.dossieVersion||1)+" · "+(getModule(DOSSIE.meta.currentModule)?.title||"módulo atual"),"good");
+}
+function exportDossie(){
+  DOSSIE.meta.updatedAt=new Date().toISOString();
+  DOSSIE.meta.dossieVersion=(DOSSIE.meta.dossieVersion||1)+1;
+  DOSSIE.progress.overallPercent=computeOverall();
+  persistAll();
+  const blob=new Blob([JSON.stringify(DOSSIE,null,2)],{type:"application/json"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download="dossie.json"; a.click(); URL.revokeObjectURL(a.href);
+  toast("dossie.json atualizado (v"+DOSSIE.meta.dossieVersion+") e exportado","good");
+  refreshSessionPanel();
+}
+
+/* ====================== TOOLBAR ACTIONS ====================== */
+$("#tbImport").onclick=importDossieFlow;
+$("#tbSave").onclick=()=>{ persistAll(); toast("Sessão salva localmente","good"); };
+$("#tbUpdate").onclick=()=>{
+  openModal(`<h3>🔄 Atualizar dossiê</h3>
+    <p class="lead">Isto incrementa a versão do dossiê e baixa o <b>dossie.json</b> atualizado, com seu progresso, biblioteca e estatísticas mais recentes.</p>
+    <p style="font-size:13.5px;color:var(--ink-600,#475160)">Use este arquivo na conversa com o mentor para avaliação. Depois, importe a versão devolvida por ele.</p>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn solid" id="doExport">Atualizar e baixar</button></div>`);
+  $("#doExport").onclick=()=>{ exportDossie(); closeModal(); };
+};
+$("#tbClear").onclick=()=>{
+  openModal(`<h3>🗑 Limpar sessão</h3>
+    <p class="lead">Isto apaga a <b>memória local</b> deste navegador (aula atual, respostas temporárias, flashcards, preferências).</p>
+    <p style="font-size:13.5px;color:var(--orange-500)">Seu progresso oficial só estará seguro se você já tiver atualizado o dossie.json. Deseja continuar?</p>
+    <div class="modal-foot"><button class="btn ghost" onclick="closeModal()">Cancelar</button><button class="btn warn" id="doClear">Limpar sessão</button></div>`);
+  $("#doClear").onclick=()=>{
+    localStorage.removeItem(LS_KEY); localStorage.removeItem(LS_LOCAL);
+    closeModal(); location.reload();
+  };
+};
+
+/* ====================== ONBOARDING / WELCOME ====================== */
+function setupOnboarding(){
+  const dz=$("#dropzoneOnboard");
+  dz.onclick=importDossieFlow;
+  ["dragover","dragenter"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
+  ["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
+  dz.addEventListener("drop",e=>{
+    const f=e.dataTransfer.files[0]; if(!f) return;
+    const r=new FileReader(); r.onload=()=>{ try{ handleImported(JSON.parse(r.result)); }catch(err){ toast("Arquivo inválido.","warn"); } }; r.readAsText(f);
+  });
+  $("#startFresh").onclick=()=>{ DOSSIE=buildDossieFromDefault(); LOCAL=freshLocal(); LOCAL.openLesson=DOSSIE.meta.currentLesson; persistAll(); startApp(); toast("Trilha padrão carregada. Memória local criada.","good"); };
+}
+
+function showWelcomeBack(){
+  const curL=getLesson(DOSSIE.meta.currentLesson);
+  $("#welcomeName").textContent="Bem-vinda de volta, "+(DOSSIE.meta.studentName||"Aluna")+"!";
+  $("#welcomeLast").textContent="Último acesso: "+fmtDate(LOCAL.lastAccess||DOSSIE.meta.updatedAt||Date.now());
+  $("#wbModule").textContent=getModule(DOSSIE.meta.currentModule)?.title||"—";
+  $("#wbLesson").textContent=curL?curL.lesson.title:"—";
+  const pct=computeOverall();
+  $("#wbProgPct").textContent=pct+"%"; $("#wbProgBar").style.width=pct+"%";
+  $("#screenWelcome").classList.remove("hidden");
+  $("#resumeBtn").onclick=()=>startApp();
+  $("#importNewBtn").onclick=importDossieFlow;
+}
+
+/* ====================== GLOBAL SAVE HOOKS ====================== */
+window.addEventListener("scroll",()=>{ if(LOCAL){ LOCAL.scrollPos=window.scrollY; clearTimeout(saveTimer); saveTimer=setTimeout(()=>localStorage.setItem(LS_LOCAL,JSON.stringify(LOCAL)),400); }});
+window.addEventListener("beforeunload",()=>{ if(DOSSIE&&LOCAL){ try{ localStorage.setItem(LS_KEY,JSON.stringify(DOSSIE)); localStorage.setItem(LS_LOCAL,JSON.stringify(LOCAL)); }catch(e){} }});
+
+/* expose for inline handlers */
+window.answerMC=answerMC; window.saveOpen=saveOpen; window.toggleCheck=toggleCheck;
+window.addVocabToLibrary=addVocabToLibrary; window.closeModal=closeModal; window.toast=toast;
+
+/* ====================== INIT ====================== */
+(function init(){
+  setupOnboarding();
+  const has=loadFromStorage();
+  if(has && DOSSIE){
+    if(!LOCAL) LOCAL=freshLocal();
+    showWelcomeBack();
+  } else {
+    $("#screenOnboard").classList.remove("hidden");
+  }
+})();
+</script>
+</body>
+</html>
